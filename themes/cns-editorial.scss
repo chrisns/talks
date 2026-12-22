@@ -71,12 +71,13 @@ section {
     font-family: var(--font-display);
     font-weight: 900;
     font-size: 2.1em;
-    line-height: 1.02;
+    /* fitted headings clip to the line box, so leave room for descenders */
+    line-height: 1.22;
     letter-spacing: -0.03em;
     color: var(--ink);
     font-variation-settings: "opsz" 144;
     text-wrap: balance;
-    margin: 0 0 0.35em;
+    margin: 0 0 0.2em;
 
     em {
       font-style: italic;
@@ -93,7 +94,7 @@ section {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.5em;
-    line-height: 1.12;
+    line-height: 1.22;
     letter-spacing: -0.015em;
     color: var(--ink);
     font-variation-settings: "opsz" 96;
@@ -115,6 +116,11 @@ section {
     color: var(--ink-3);
     text-wrap: balance;
     margin: 0 0 0.25em;
+  }
+
+  /* very short fitted headings must not outgrow the slide */
+  h1::part(auto-scaling) {
+    max-height: 480px;
   }
 
   /* mono "eyebrow" voice for the smaller headings */
@@ -160,7 +166,7 @@ section {
     li {
       position: relative;
       padding-left: 1.15em;
-      margin: 0.18em 0;
+      margin: 0.1em 0;
       &::before {
         content: "—";
         position: absolute;
@@ -365,6 +371,11 @@ section.invert {
     background: var(--night-2);
     border-color: var(--night-3);
     box-shadow: var(--sh-soft);
+
+    code {
+      background: transparent;
+      color: inherit;
+    }
   }
 
   table {
@@ -422,6 +433,14 @@ section.fade {
     strong {
       color: var(--pink-hot);
     }
+  }
+
+  /* nothing emphasised: the closing "all together" slide stays readable */
+  &:not(:has(strong)) h1 code {
+    color: var(--pink-ink);
+  }
+  &.invert:not(:has(strong)) h1 code {
+    color: #ffd0e6;
   }
 }
 
